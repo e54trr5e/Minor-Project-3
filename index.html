@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Weather and movie search applications">
+  <title>SkyFlix | Weather & Movies</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+
+<body>
+  <div class="page-shell">
+
+    <!-- Navbar -->
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-mark">S</span>
+        skyflix<span class="brand-dot">.</span>
+      </a>
+
+      <nav class="main-nav">
+        <a class="nav-link active" href="#weather">Weather</a>
+        <a class="nav-link" href="#movies">Movies</a>
+      </nav>
+
+      <span class="topbar-note">YOUR DAILY DISCOVERY</span>
+    </header>
+
+    <main>
+
+      <!-- Hero Section -->
+      <section class="hero">
+        <p class="eyebrow">ONE PLACE. TWO EXPERIENCES.</p>
+
+        <h1>
+          Check the skies.<br>
+          <span>Find your next story.</span>
+        </h1>
+
+        <p class="hero-copy">
+          A little forecast, a little cinema.
+          Explore live weather and discover movies in one place.
+        </p>
+      </section>
+
+      <!-- Weather App -->
+      <section class="app-section" id="weather">
+
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">01 / WEATHER</p>
+            <h2>Weather <span>right now.</span></h2>
+          </div>
+
+          <p class="section-description">
+            A live look at conditions around the world.
+          </p>
+        </div>
+
+        <div class="weather-panel panel">
+
+          <form id="weather-form" class="search-form">
+            <label class="sr-only" for="city-input">
+              Enter a city
+            </label>
+
+            <span class="search-symbol">⌕</span>
+
+            <input
+              id="city-input"
+              type="search"
+              placeholder="Search a city, e.g. Patiala"
+              required
+            >
+
+            <button class="primary-button" type="submit">
+              Get weather ↗
+            </button>
+          </form>
+
+          <p id="weather-message" class="status-message" role="status">
+            Search for a city to see its current weather.
+          </p>
+
+          <div id="weather-result" class="weather-result" hidden>
+
+            <div class="weather-main">
+              <div>
+                <p class="result-label" id="weather-location">CITY</p>
+                <p class="weather-date" id="weather-date"></p>
+              </div>
+
+              <div class="weather-icon" id="weather-icon">☀️</div>
+
+              <div class="temperature">
+                <span id="temperature">--</span>
+                <sup>°C</sup>
+              </div>
+
+              <p class="condition" id="weather-condition">
+                Clear sky
+              </p>
+            </div>
+
+            <div class="weather-stats">
+
+              <div class="stat-card">
+                <span class="stat-icon">◉</span>
+                <span class="stat-label">HUMIDITY</span>
+                <strong id="humidity">--%</strong>
+              </div>
+
+              <div class="stat-card">
+                <span class="stat-icon">≋</span>
+                <span class="stat-label">WIND SPEED</span>
+                <strong id="wind-speed">-- km/h</strong>
+              </div>
+
+              <div class="stat-card">
+                <span class="stat-icon">◷</span>
+                <span class="stat-label">FEELS LIKE</span>
+                <strong id="feels-like">--°C</strong>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Movie Search App -->
+      <section class="app-section movies-section" id="movies">
+
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">02 / CINEMA</p>
+            <h2>Find a <span>good story.</span></h2>
+          </div>
+
+          <p class="section-description">
+            Search a title and explore the details.
+          </p>
+        </div>
+
+        <div class="movie-toolbar">
+
+          <form id="movie-form" class="search-form movie-search">
+            <label class="sr-only" for="movie-input">
+              Search movies
+            </label>
+
+            <span class="search-symbol">⌕</span>
+
+            <input
+              id="movie-input"
+              type="search"
+              placeholder="Search movies, e.g. Interstellar"
+              required
+            >
+
+            <button class="primary-button" type="submit">
+              Search ↗
+            </button>
+          </form>
+
+          <span class="api-note">POWERED BY OMDb</span>
+        </div>
+
+        <p id="movie-message" class="status-message" role="status">
+          Search for a movie to get started.
+        </p>
+
+        <div id="movie-results" class="movie-grid"></div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <a class="brand footer-brand" href="#">
+        <span class="brand-mark">S</span>
+        skyflix.
+      </a>
+
+      <p>Built with HTML, CSS, JavaScript & public APIs.</p>
+
+      <a href="#weather" class="back-top">BACK TO TOP ↑</a>
+    </footer>
+
+  </div>
+
+  <!-- Movie Details Popup -->
+  <dialog id="movie-dialog" class="movie-dialog">
+    <button
+      class="dialog-close"
+      id="dialog-close"
+      aria-label="Close movie details"
+    >
+      ×
+    </button>
+
+    <div id="movie-detail-content"></div>
+  </dialog>
+
+</body>
+</html>
